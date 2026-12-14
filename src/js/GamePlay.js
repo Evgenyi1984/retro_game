@@ -204,20 +204,22 @@ export default class GamePlay {
     this.cells[index].title = '';
   }
   
-  showDamage(index, damage) {
-    return new Promise((resolve) => {
-      const cell = this.cells[index];
-      const damageEl = document.createElement('span');
-      damageEl.textContent = damage;
-      damageEl.classList.add('damage');
-      cell.appendChild(damageEl);
+ showDamage(index, damage) {
+  return new Promise((resolve) => {
+    const cell = this.cells[index];
+    const damageEl = document.createElement('span');
+    damageEl.textContent = damage;
+    damageEl.classList.add('damage');
+    cell.appendChild(damageEl);
 
-      damageEl.addEventListener('animationend', () => {
+    damageEl.addEventListener('animationend', () => {
+      if (damageEl.parentNode === cell) {
         cell.removeChild(damageEl);
-        resolve();
-      });
+      }
+      resolve();
     });
-  }
+  });
+}
 
   setCursor(cursor) {
     this.boardEl.style.cursor = cursor;
